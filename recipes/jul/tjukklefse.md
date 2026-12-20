@@ -25,7 +25,7 @@ time: ca. 3 timer
 
 1. Smelt smøret i en kjele, og rør inn kefiren.
 2. Bland alt det tørre i en stor bakebolle.
-3. Ha smør og kefir i det tørre, og bland for hånd. Ikke kna mer enn du må. Deigen skal være myk og klissete.
+3. Ha smør og kefir i det tørre, og bland for hånd. Eventuelt med lav hastighet på kjøkkenmaskin. Ikke kna mer enn du må. Deigen skal være myk og klissete.
 4. Dekk bollen med plast, og sett den i kjøleskapet i 1–2 timer. Da blir deigen lettere å kjevle.
 5. Rør sammen smør, sukker og kanel til klingen med en visp. Den skal ikke bli luftig.
 6. Del deigen i emner på 200 g, og form dem til boller. Kjevle dem ut på litt mel til de er like store som stekepannen.
