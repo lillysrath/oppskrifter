@@ -1,0 +1,8 @@
+{
+  // Commit-knappen lagrer alle endringer, henter siste versjon og publiserer.
+  "git.enableSmartCommit": true,
+  "git.postCommitCommand": "sync",
+  "git.rebaseWhenSync": true,
+  "git.confirmSync": false,
+  "git.autofetch": true
+}

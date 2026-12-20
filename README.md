@@ -25,25 +25,27 @@ Navn og rekkefølge på nettsiden styres i [`categories.yaml`](categories.yaml).
 
 Se under **Actions**. Feilmeldingen forteller hvilken fil som må rettes. Den forrige versjonen av nettsiden blir liggende så lenge.
 
-## Jobbe på Mac med VS Code og GitHub Desktop
+## Ny oppskrift på Mac med VS Code
 
-Gjør dette én gang:
+1. Åpne mappen `oppskrifter` i VS Code.
+2. Kopier `example-recipe.md` til en kategorimappe, for eksempel `recipes/middag`. Gi den nytt navn og skriv oppskriften. Dra inn et bilde med samme navn hvis du har et.
+3. Vil du se nettsiden først, velg **Terminal → Run Task → Vis nettsiden**. Den åpnes i nettleseren og oppdateres når du lagrer filen.
+4. Åpne **Source Control** (grenikonet til venstre), skriv en kort melding, for eksempel `Ny oppskrift: taco`, og trykk **Commit & Sync**. Nettsiden oppdateres etter et minutt eller to.
 
-1. I GitHub Desktop: **File → Clone Repository**, og velg `oppskrifter`.
-2. Velg **Repository → Open in Visual Studio Code**.
-3. I VS Code: **Terminal → New Terminal**. Kjør disse to linjene (den første krever [Homebrew](https://brew.sh)):
+Oppskriftene sjekkes når du trykker på knappen. Er noe feil, stopper den og viser hvilken fil det gjelder og hva som mangler. **Show Command Output** viser alle feilene. Rett dem og trykk på knappen igjen.
 
-   ```bash
-   brew install hugo
-   git config core.hooksPath .githooks
-   ```
-
-Slik legger du til en oppskrift:
-
-1. Trykk **Fetch origin** og eventuelt **Pull origin** i GitHub Desktop, så du har siste versjon.
-2. Kopier `example-recipe.md` til en kategorimappe i VS Code, gi den nytt navn og skriv oppskriften.
-3. Vil du se nettsiden først, kjør `hugo server` i terminalen og åpne adressen den viser. Stopp med Ctrl+C.
-4. Skriv en kort beskrivelse i GitHub Desktop, og trykk **Commit to main** og så **Push origin**.
-
-Oppskriftene sjekkes når du trykker **Commit**. Er noe feil, får du beskjed om hvilken fil det gjelder og hva som mangler.
 Den samme sjekken kjøres alltid når nettsiden publiseres, også når du redigerer på github.com.
+
+GitHub Desktop fungerer også: trykk **Fetch origin**, skriv en melding, **Commit to main** og **Push origin**.
+
+### Første gang på en ny Mac
+
+Åpne VS Code, velg **Clone Git Repository** og lim inn `https://github.com/lillysrath/oppskrifter.git`.
+Velg så **Terminal → New Terminal** og kjør disse to linjene (den første krever [Homebrew](https://brew.sh)):
+
+```bash
+brew install hugo
+git config core.hooksPath .githooks
+```
+
+VS Code ber deg logge inn på GitHub i nettleseren første gang du publiserer.
