@@ -16,12 +16,15 @@
   </dl>
   {{ end }}
   <form class="print">
-    <button type="button" onclick="print()">Skriv ut</button>
+    <button type="button" id="cook" hidden>Lag nå</button>
+    <button type="button" class="second" onclick="print()">Skriv ut</button>
     {{ if $photo }}<label><input type="checkbox" id="print-photo" checked> Skriv ut med bilde</label>{{ end }}
+    <span id="cook-note" role="status"></span>
   </form>
   {{ with $photo }}{{ with . | images.Filter images.AutoOrient (images.Process "fit 1400x1400 jpg q82") }}
   <img class="photo" src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="{{ $.Title }}">
   {{ end }}{{ end }}
   <article>{{ .Content }}</article>
 </main>
+{{ with resources.Get "cook.js" | minify | fingerprint }}<script src="{{ .RelPermalink }}" defer></script>{{ end }}
 {{ end }}
