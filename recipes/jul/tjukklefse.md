@@ -15,7 +15,7 @@ time: ca. 3 timer
 - 2 ts natron
 - 2 ts bakepulver
 
-### Kling (fyll)
+### Fyll (valgfritt)
 
 - 500 g romtemperert Kviteseidsmør
 - 400 g sukker
