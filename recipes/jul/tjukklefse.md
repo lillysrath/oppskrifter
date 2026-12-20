@@ -1,6 +1,6 @@
 ---
 title: Tjukklefse fra Telemark
-servings: ca. 15 lefser
+servings: ca. 18 lefser
 time: ca. 3 timer
 ---
 
@@ -29,7 +29,7 @@ time: ca. 3 timer
 4. Dekk bollen med plast, og sett den i kjøleskapet i 1–2 timer. Da blir deigen lettere å kjevle.
 5. Rør sammen smør, sukker og kanel til klingen med en visp. Den skal ikke bli luftig.
 6. Del deigen i emner på 200 g, og form dem til boller. Kjevle dem ut på litt mel til de er like store som stekepannen.
-7. Børst av melet, og stek lefsene i en tørr panne på litt over middels varme i 1–2 minutter per side. De skal være gylne før du snur dem.
+7. Børst av melet, og stek lefsene i en tørr panne på litt over middels varme i 1–2 min. per side. De skal være gylne før du snur dem.
 8. Legg de ferdige lefsene i en stabel mellom to kjøkkenhåndklær, og la dem bli kalde.
 9. Smør kling over hele lefsa. Del den i to, legg halvdelene mot hverandre, og skjær i trekanter.
 
