@@ -1,6 +1,6 @@
 # Lillys oppskrifter
 
-Nettside: https://lillysrath.github.io/oppskrifter/
+Nettside: https://lilly.rath.no/
 
 ## Ny oppskrift
 

@@ -1,5 +1,5 @@
 title: Lillys oppskrifter
-baseURL: https://lillysrath.github.io/oppskrifter/
+baseURL: https://lilly.rath.no/
 locale: nb
 disableKinds: [taxonomy, term, rss]
 
