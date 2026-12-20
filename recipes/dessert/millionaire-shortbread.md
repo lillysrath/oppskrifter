@@ -1,5 +1,5 @@
 ---
-title: Karamellkjeks med sjokolade
+title: Millionaire shortbread
 servings: 1 form på 22 x 22 cm
 time: 4 timer
 ---
