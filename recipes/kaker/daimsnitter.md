@@ -1,7 +1,7 @@
 ---
 title: Daimsnitter
 servings: ca. 35 biter
-time: ca. 1 time, medregnet 30 min kjøling
+time: ca. 1 time
 ---
 
 ## Ingredienser
