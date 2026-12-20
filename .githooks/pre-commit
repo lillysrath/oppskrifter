@@ -1,0 +1,14 @@
+#!/bin/sh
+# Builds the site in memory and stops the commit if a recipe is broken.
+# The rules live in site/layouts/_partials/check.html and also run when publishing.
+# ponytail: checks the files on disk, not just the staged ones; stash first if that ever matters.
+if ! command -v hugo >/dev/null; then
+  echo "Hugo er ikke installert, så oppskriftene ble ikke sjekket. De sjekkes når nettsiden publiseres." >&2
+  exit 0
+fi
+cd "$(git rev-parse --show-toplevel)" || exit 1
+if ! out=$(hugo --renderToMemory 2>&1); then
+  echo "$out" | grep ERROR | grep -v 'logged .* error' >&2
+  echo "Ikke lagret. Rett feilen over og prøv igjen." >&2
+  exit 1
+fi

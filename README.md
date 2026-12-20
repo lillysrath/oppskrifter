@@ -28,3 +28,11 @@ Se under **Actions**. Feilmeldingen forteller hvilken fil som må rettes. Den fo
 ## Se nettsiden på egen maskin
 
 Installer [Hugo](https://gohugo.io/installation/) og kjør `hugo server`.
+
+For å sjekke oppskriftene før hver commit, kjør dette én gang:
+
+```bash
+git config core.hooksPath .githooks
+```
+
+Den samme sjekken kjøres alltid når nettsiden publiseres, også når du redigerer på github.com.

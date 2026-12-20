@@ -24,5 +24,17 @@
   {{- end -}}
 {{- end -}}
 {{- range site.RegularPages -}}
-  {{- if not .Title -}}{{- errorf "recipes/%s mangler title øverst i filen" .File.Path -}}{{- end -}}
+  {{- $file := printf "recipes/%s" .File.Path -}}
+  {{- $text := .RawContent -}}
+  {{- $all := printf "%s\n%s" .Title $text -}}
+  {{- if not .Title -}}{{- errorf "%s mangler title øverst i filen" $file -}}{{- end -}}
+  {{- with .Params.order -}}
+    {{- if not (findRE `^[0-9]+$` (string .)) -}}{{- errorf "%s: order må være et helt tall, for eksempel order: 1" $file -}}{{- end -}}
+  {{- end -}}
+  {{- range slice "Ingredienser" "Slik gjør du" -}}
+    {{- if not (findRE (printf `(?mi)^## +%s *\r?$` .) $text) -}}{{- errorf "%s mangler overskriften «## %s»" $file . -}}{{- end -}}
+  {{- end -}}
+  {{- range slice "Navnet på oppskriften" "av noe annet" "Skriv det første du gjør her" "Her kan du skrive hva som helst" -}}
+    {{- if in $all . -}}{{- errorf "%s har fortsatt eksempelteksten «%s»" $file . -}}{{- end -}}
+  {{- end -}}
 {{- end -}}
