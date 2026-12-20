@@ -1,0 +1,11 @@
+{{- /* Returns the image with the same name as the recipe, if there is one. */ -}}
+{{- $photo := false -}}
+{{- $dir := path.Join "recipes" .File.Dir -}}
+{{- $base := lower .File.BaseFileName -}}
+{{- range os.ReadDir $dir -}}
+  {{- $ext := path.Ext .Name -}}
+  {{- if and (in (slice ".jpg" ".jpeg" ".png" ".webp") (lower $ext)) (eq (lower (strings.TrimSuffix $ext .Name)) $base) -}}
+    {{- $photo = resources.Get (path.Join $dir .Name) -}}
+  {{- end -}}
+{{- end -}}
+{{- return $photo -}}

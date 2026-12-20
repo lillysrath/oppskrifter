@@ -1,0 +1,28 @@
+{{- /* Stops publishing, with a message that says what to fix, when a file in recipes/ would silently go missing. */ -}}
+{{- range $folder := os.ReadDir "recipes" -}}
+  {{- if hasPrefix .Name "." -}}
+  {{- else if not .IsDir -}}
+    {{- errorf "recipes/%s må ligge i en kategorimappe, for eksempel recipes/middag/%s" .Name .Name -}}
+  {{- else -}}
+    {{- $files := os.ReadDir (path.Join "recipes" .Name) -}}
+    {{- $recipes := slice -}}
+    {{- range $files -}}
+      {{- if eq (path.Ext .Name) ".md" -}}{{- $recipes = $recipes | append (lower (strings.TrimSuffix ".md" .Name)) -}}{{- end -}}
+    {{- end -}}
+    {{- range $files -}}
+      {{- $file := printf "recipes/%s/%s" $folder.Name .Name -}}
+      {{- $ext := path.Ext .Name -}}
+      {{- if or (hasPrefix .Name ".") (eq $ext ".md") -}}
+      {{- else if .IsDir -}}
+        {{- errorf "%s er en mappe inni en kategori. Legg oppskriftene rett i recipes/%s/" $file $folder.Name -}}
+      {{- else if not (in (slice ".jpg" ".jpeg" ".png" ".webp") (lower $ext)) -}}
+        {{- errorf "%s kan ikke brukes. Bilder må være JPG, PNG eller WebP, og oppskrifter må slutte på .md" $file -}}
+      {{- else if not (in $recipes (lower (strings.TrimSuffix $ext .Name))) -}}
+        {{- errorf "Bildet %s hører ikke til noen oppskrift. Gi det samme navn som oppskriften, for eksempel taco.jpg til taco.md" $file -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- range site.RegularPages -}}
+  {{- if not .Title -}}{{- errorf "recipes/%s mangler title øverst i filen" .File.Path -}}{{- end -}}
+{{- end -}}

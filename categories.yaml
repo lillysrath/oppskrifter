@@ -1,0 +1,13 @@
+# Rekkefølgen her er rekkefølgen på nettsiden.
+#   folder: navnet på mappen i recipes/
+#   name:   navnet som vises på nettsiden
+# Mapper som ikke står her, vises også, men til slutt.
+
+- folder: forretter
+  name: Forretter
+- folder: middag
+  name: Middag
+- folder: dessert
+  name: Dessert
+- folder: kaker
+  name: Kaker

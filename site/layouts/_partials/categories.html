@@ -1,0 +1,24 @@
+{{- /* Returns the categories that have recipes: first those in categories.yaml, in that order, then other folders. */ -}}
+{{- $found := slice -}}
+{{- $sections := site.Home.Sections.ByTitle -}}
+{{- $listed := slice -}}
+{{- range hugo.Data.categories -}}
+  {{- $path := printf "/%s" (replace (lower .folder) " " "-") -}}
+  {{- $name := or .name (humanize .folder) -}}
+  {{- range where $sections "Path" $path -}}
+    {{- $listed = $listed | append $path -}}
+    {{- $found = $found | append (dict "page" . "name" $name) -}}
+  {{- end -}}
+{{- end -}}
+{{- range $sections -}}
+  {{- if not (in $listed .Path) -}}
+    {{- $found = $found | append (dict "page" . "name" (humanize (path.Base .Path))) -}}
+  {{- end -}}
+{{- end -}}
+{{- $result := slice -}}
+{{- range $i, $c := $found -}}
+  {{- if $c.page.RegularPages -}}
+    {{- $result = $result | append (merge $c (dict "color" (mod $i 5) "id" (anchorize $c.name))) -}}
+  {{- end -}}
+{{- end -}}
+{{- return $result -}}

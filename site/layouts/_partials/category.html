@@ -1,0 +1,20 @@
+{{- /* Recipes with an order come first (lowest number first), the rest alphabetically. */ -}}
+{{ $ordered := slice }}{{ $rest := slice }}
+{{ range .category.page.RegularPages.ByTitle }}
+  {{ if ne .Params.order nil }}{{ $ordered = $ordered | append . }}{{ else }}{{ $rest = $rest | append . }}{{ end }}
+{{ end }}
+{{ $recipes := sort $ordered "Params.order" | append $rest }}
+<section class="category c{{ .category.color }}" id="{{ .category.id }}">
+  {{ if eq .level "h1" }}<h1>{{ .category.name }}</h1>{{ else }}<h2>{{ .category.name }}</h2>{{ end }}
+  <ul class="cards">
+    {{ range $recipes }}
+    <li><a href="{{ .RelPermalink }}">
+      {{ with partialCached "photo.html" . .File.Path }}{{ with . | images.Filter images.AutoOrient (images.Process "fill 640x480 center jpg q80") }}
+      <img src="{{ .RelPermalink }}" width="640" height="480" alt="" loading="lazy">
+      {{ end }}{{ end }}
+      <span class="name">{{ .Title }}</span>
+      {{ with .Params.time }}<span class="time">{{ . }}</span>{{ end }}
+    </a></li>
+    {{ end }}
+  </ul>
+</section>

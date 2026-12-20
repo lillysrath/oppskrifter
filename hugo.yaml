@@ -1,0 +1,18 @@
+title: Lillys oppskrifter
+baseURL: https://lillysrath.github.io/oppskrifter/
+locale: nb
+disableKinds: [taxonomy, term, rss]
+
+module:
+  mounts:
+    - source: recipes
+      target: content
+      files: ["**/*.md"]
+    - source: recipes
+      target: assets/recipes
+    - source: categories.yaml
+      target: data/categories.yaml
+    - source: site/layouts
+      target: layouts
+    - source: site/assets
+      target: assets

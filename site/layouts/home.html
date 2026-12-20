@@ -1,0 +1,16 @@
+{{ define "main" }}
+{{ $categories := partialCached "categories.html" . }}
+<header class="masthead">
+  <h1>{{ site.Title }}</h1>
+</header>
+<main class="wide">
+  {{ with $categories }}
+  <nav class="jump" aria-label="Kategorier">
+    {{ range . }}<a class="c{{ .color }}" href="#{{ .id }}">{{ .name }}</a>{{ end }}
+  </nav>
+  {{ range . }}{{ partial "category.html" (dict "category" . "level" "h2") }}{{ end }}
+  {{ else }}
+  <p class="empty">Ingen oppskrifter ennå. Kopier <code>example-recipe.md</code> til en mappe i <code>recipes/</code> for å legge til den første.</p>
+  {{ end }}
+</main>
+{{ end }}

@@ -1,0 +1,134 @@
+/* A recipe box: ruled index cards behind coloured category tabs. */
+:root {
+  --ink: #17324a;
+  --muted: #4d6579;
+  --box: #2f6f73;
+  --rule: #c9dcea;
+  --margin-line: linear-gradient(#e2574c 0 0) 0 3.4rem / 100% 2px no-repeat;
+  --type: "American Typewriter", "Courier Prime", "Roboto Slab", Rockwell, serif;
+}
+/* Category colours, used in turn. */
+.c0 { --c: #f2b632 }
+.c1 { --c: #ee7b5b }
+.c2 { --c: #f3a3b8 }
+.c3 { --c: #8fc1e3 }
+.c4 { --c: #a5cf8a }
+
+* { box-sizing: border-box }
+html { scroll-behavior: smooth }
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--box);
+  font: 1.0625rem/1.55 "Avenir Next", Avenir, "Segoe UI", Roboto, sans-serif;
+}
+a { color: inherit; text-underline-offset: .2em }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; box-shadow: 0 0 0 3px #fff }
+h1, h2, h3, .name { font-family: var(--type); line-height: 1.15; text-wrap: balance }
+
+/* Overview */
+.masthead { max-width: 70rem; margin: 0 auto; padding: 3rem 1.25rem 1rem }
+.masthead h1 { margin: 0; color: #fff; font-size: clamp(1.9rem, 6vw, 3.25rem) }
+.wide { max-width: 70rem; margin: 0 auto; padding: 1.5rem 1.25rem 4rem }
+.wide .back, .empty { color: #fff }
+.empty { max-width: 34rem }
+
+.jump { display: flex; flex-wrap: wrap; gap: .5rem }
+.jump a { padding: .45rem 1rem; background: var(--c); border-radius: 6px; font-weight: 600; text-decoration: none }
+
+.category { padding-top: 2.5rem }
+.category h1, .category h2 {
+  display: inline-block;
+  margin: 0 0 0 1.25rem;
+  padding: .5rem 1.5rem .4rem;
+  background: var(--c);
+  border-radius: 10px 10px 0 0;
+  font-size: 1.35rem;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 1.5rem;
+  margin: 0;
+  padding: 1.5rem;
+  background: var(--c);
+  border-radius: 8px;
+  list-style: none;
+}
+.cards a {
+  --row: 1.8rem;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 15rem;
+  overflow: hidden;
+  background:
+    var(--margin-line),
+    linear-gradient(#fff 0 0) 0 0 / 100% 3.4rem no-repeat,
+    repeating-linear-gradient(transparent 0 calc(var(--row) - 1px), var(--rule) calc(var(--row) - 1px) var(--row)) 0 3.4rem / 100% 100%,
+    #fff;
+  border-radius: 4px;
+  text-decoration: none;
+}
+.cards img { order: 1; display: block; width: 100%; height: auto; margin-top: auto; aspect-ratio: 16 / 10; object-fit: cover }
+.name { display: flex; align-items: end; height: 3.4rem; padding: 0 1rem .35rem; font-size: 1.05rem; font-weight: 700; line-height: 1.1 }
+.cards a:hover .name { text-decoration: underline }
+.time { padding: .1rem 1rem .5rem; color: var(--muted); line-height: 1.8rem }
+
+/* Recipe */
+.back { display: flex; gap: 1.25rem; color: var(--muted) }
+.recipe {
+  max-width: 42rem;
+  margin: 1.5rem auto 3rem;
+  padding: 1rem clamp(1.25rem, 5vw, 2.5rem) 3rem;
+  background: var(--margin-line), #fff;
+  border-radius: 4px;
+}
+.recipe .back { height: 2.4rem; align-items: center }
+.recipe h1 { margin: 2rem 0 .75rem; font-size: clamp(2rem, 7vw, 3rem) }
+.recipe h2 { margin: 2rem 0 .6rem; padding-bottom: .3rem; border-bottom: 1px solid var(--rule); font-size: 1.4rem }
+.facts { display: flex; flex-wrap: wrap; gap: .25rem 2rem; margin: 0 0 1.25rem }
+.facts div { display: flex; gap: .5rem }
+.facts dt { color: var(--muted) }
+.facts dd { margin: 0; font-weight: 600 }
+.print { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; margin-bottom: 1.5rem }
+.print button {
+  padding: .55rem 1.1rem;
+  color: #fff;
+  background: var(--ink);
+  border: 0;
+  border-radius: 4px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.print label { display: flex; align-items: center; gap: .5rem; cursor: pointer }
+.print input { width: 1.15rem; height: 1.15rem; accent-color: var(--ink) }
+.photo { display: block; width: 100%; height: auto; max-height: 34rem; object-fit: cover }
+article li { margin: .35rem 0 }
+article ul, article ol { padding-left: 1.4rem }
+article img { max-width: 100% }
+
+@media (max-width: 45rem) {
+  .cards { grid-template-columns: 1fr; margin: 0 -.5rem; padding: 1rem }
+  .cards a { min-height: 0 }
+  .cards a:not(:has(img)) { padding-bottom: 1.3rem }
+  .recipe { margin: 0; border-radius: 0 }
+}
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } }
+
+@media print {
+  @page { margin: 1.6cm }
+  body { color: #000; background: #fff; font-size: 11pt }
+  .back, .print, .jump { display: none }
+  .masthead h1 { color: #000 }
+  .recipe { max-width: none; margin: 0; padding: 0; background: none }
+  .recipe h1 { margin-top: 0; font-size: 24pt }
+  .recipe h2 { margin-top: 1rem; font-size: 14pt; break-after: avoid }
+  .photo { width: auto; max-width: 100%; max-height: 8cm }
+  body:has(#print-photo:not(:checked)) .photo { display: none }
+  article li { margin: 0 0 .3rem; break-inside: avoid }
+  article ul { columns: 2; column-gap: 2.5rem; margin: .3rem 0 }
+  article h3 { margin: .7rem 0 .2rem; break-after: avoid }
+}

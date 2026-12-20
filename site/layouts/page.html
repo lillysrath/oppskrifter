@@ -1,0 +1,27 @@
+{{ define "main" }}
+{{ $section := .CurrentSection }}
+{{ $photo := partialCached "photo.html" . .File.Path }}
+{{ range partialCached "categories.html" . }}{{ if eq .page $section }}{{ $.Store.Set "category" . }}{{ end }}{{ end }}
+{{ $category := .Store.Get "category" }}
+<main class="recipe">
+  <nav class="back">
+    <a href="{{ site.Home.RelPermalink }}">Alle oppskrifter</a>
+    <a href="{{ $section.RelPermalink }}">{{ $category.name }}</a>
+  </nav>
+  <h1>{{ .Title }}</h1>
+  {{ if or .Params.servings .Params.time }}
+  <dl class="facts">
+    {{ with .Params.servings }}<div><dt>Gir</dt><dd>{{ . }}</dd></div>{{ end }}
+    {{ with .Params.time }}<div><dt>Tid</dt><dd>{{ . }}</dd></div>{{ end }}
+  </dl>
+  {{ end }}
+  <form class="print">
+    <button type="button" onclick="print()">Skriv ut</button>
+    {{ if $photo }}<label><input type="checkbox" id="print-photo" checked> Skriv ut med bilde</label>{{ end }}
+  </form>
+  {{ with $photo }}{{ with . | images.Filter images.AutoOrient (images.Process "fit 1400x1400 jpg q82") }}
+  <img class="photo" src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="{{ $.Title }}">
+  {{ end }}{{ end }}
+  <article>{{ .Content }}</article>
+</main>
+{{ end }}

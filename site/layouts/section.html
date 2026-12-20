@@ -1,0 +1,8 @@
+{{ define "title" }}{{ $page := . }}{{ range partialCached "categories.html" . }}{{ if eq .page $page }}{{ .name }}{{ end }}{{ end }}{{ end }}
+{{ define "main" }}
+{{ $page := . }}
+<main class="wide">
+  <nav class="back"><a href="{{ site.Home.RelPermalink }}">Alle oppskrifter</a></nav>
+  {{ range partialCached "categories.html" . }}{{ if eq .page $page }}{{ partial "category.html" (dict "category" . "level" "h1") }}{{ end }}{{ end }}
+</main>
+{{ end }}
