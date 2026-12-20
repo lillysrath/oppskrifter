@@ -2,6 +2,8 @@
 # Builds the site in memory and stops the commit if a recipe is broken.
 # The rules live in site/layouts/_partials/check.html and also run when publishing.
 # ponytail: checks the files on disk, not just the staged ones; stash first if that ever matters.
+# GitHub Desktop does not know where Homebrew puts programs.
+PATH="$PATH:/opt/homebrew/bin:/usr/local/bin"
 if ! command -v hugo >/dev/null; then
   echo "Hugo er ikke installert, så oppskriftene ble ikke sjekket. De sjekkes når nettsiden publiseres." >&2
   exit 0

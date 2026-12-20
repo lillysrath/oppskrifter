@@ -2,7 +2,7 @@
 
 Nettside: https://lilly.rath.no/
 
-## Ny oppskrift
+## Ny oppskrift på github.com
 
 1. Åpne [`example-recipe.md`](example-recipe.md) og kopier innholdet.
 2. Gå til en kategori i [`recipes/`](recipes), for eksempel `middag`. Velg **Add file → Create new file**.
@@ -25,14 +25,25 @@ Navn og rekkefølge på nettsiden styres i [`categories.yaml`](categories.yaml).
 
 Se under **Actions**. Feilmeldingen forteller hvilken fil som må rettes. Den forrige versjonen av nettsiden blir liggende så lenge.
 
-## Se nettsiden på egen maskin
+## Jobbe på Mac med VS Code og GitHub Desktop
 
-Installer [Hugo](https://gohugo.io/installation/) og kjør `hugo server`.
+Gjør dette én gang:
 
-For å sjekke oppskriftene før hver commit, kjør dette én gang:
+1. I GitHub Desktop: **File → Clone Repository**, og velg `oppskrifter`.
+2. Velg **Repository → Open in Visual Studio Code**.
+3. I VS Code: **Terminal → New Terminal**. Kjør disse to linjene (den første krever [Homebrew](https://brew.sh)):
 
-```bash
-git config core.hooksPath .githooks
-```
+   ```bash
+   brew install hugo
+   git config core.hooksPath .githooks
+   ```
 
+Slik legger du til en oppskrift:
+
+1. Trykk **Fetch origin** og eventuelt **Pull origin** i GitHub Desktop, så du har siste versjon.
+2. Kopier `example-recipe.md` til en kategorimappe i VS Code, gi den nytt navn og skriv oppskriften.
+3. Vil du se nettsiden først, kjør `hugo server` i terminalen og åpne adressen den viser. Stopp med Ctrl+C.
+4. Skriv en kort beskrivelse i GitHub Desktop, og trykk **Commit to main** og så **Push origin**.
+
+Oppskriftene sjekkes når du trykker **Commit**. Er noe feil, får du beskjed om hvilken fil det gjelder og hva som mangler.
 Den samme sjekken kjøres alltid når nettsiden publiseres, også når du redigerer på github.com.
