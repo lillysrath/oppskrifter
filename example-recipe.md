@@ -11,11 +11,6 @@ time: 30 min
 - 2 dl av noe annet
 - 1 ts salt
 
-Dette etterpå:
-
-- 1 ting
-- 2 tang
-
 ## Slik gjør du
 
 1. Skriv det første du gjør her.
