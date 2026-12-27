@@ -1,5 +1,5 @@
 ---
-title: Navnet på oppskriften
+title: crème brûlèe
 servings: 4 porsjoner
 time: ca. 30 min
 # order: 1
@@ -23,8 +23,7 @@ time: ca. 30 min
 
 ## Tips
 
-Her kan du skrive hva som helst, eller slette hele delen.
-
+Du kan gjerne la formene avkjøles over natten og karameliser sukkeret rett før servering. 
 <!--
 Slik bruker du filen: Kopier alt til en ny fil i en kategorimappe,
 for eksempel recipes/middag/taco.md, og bytt ut teksten.
