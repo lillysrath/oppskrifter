@@ -1,5 +1,5 @@
 ---
-title: crème brûlèe
+title: Crème Brûlèe
 servings: 4 porsjoner
 time: ca. 30 min
 # order: 1
