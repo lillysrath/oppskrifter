@@ -1,7 +1,7 @@
 ---
 title: Daimkake
 servings: 24 cm rund kake form
-time: ca 1 og 1/2 time
+time: ca. 2 og 1/2 time
 # order: 1
 ---
 
